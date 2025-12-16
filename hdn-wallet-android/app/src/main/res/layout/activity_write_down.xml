@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_write_down"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.haladinarwallet.presenter.activities.intro.WriteDownActivity">
+
+    <RelativeLayout
+        android:id="@+id/header_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <ImageButton
+            android:id="@+id/close_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/bread_margin"
+            android:background="@android:color/transparent"
+            android:paddingEnd="8dp"
+            android:src="@drawable/ic_close_white_24dp" />
+
+        <com.haladinarwallet.presenter.customviews.BaseTextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerHorizontal="true"
+            android:layout_marginEnd="8dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:text="@string/SecurityCenter.paperKeyTitle"
+            android:textColor="@color/white"
+            android:textSize="@dimen/header" />
+
+        <ImageButton
+            android:id="@+id/faq_button"
+            android:layout_width="@dimen/faq_dimen"
+            android:layout_height="@dimen/faq_dimen"
+            android:layout_marginEnd="@dimen/bread_margin"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:visibility="gone"
+            android:background="?attr/faq_button_primary_color" />
+
+    </RelativeLayout>
+
+    <ImageView
+        android:id="@+id/gradient_layout"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="30dp"
+        android:background="@drawable/ic_paper_phrase"
+        android:elevation="8dp"
+        android:layout_centerInParent="true"
+        android:layout_below="@+id/header_bar" />
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/textView6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/gradient_layout"
+        android:layout_centerHorizontal="true"
+        android:layout_margin="@dimen/bread_margin"
+        android:layout_marginTop="40dp"
+        android:lineSpacingMultiplier="1.3"
+        android:text="@string/StartPaperPhrase.body"
+        android:textSize="18sp"/>
+
+    <com.haladinarwallet.presenter.customviews.BRButton
+        android:id="@+id/button_write_down"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/big_button_height"
+        android:layout_alignParentBottom="true"
+        android:background="@android:color/transparent"
+        android:layout_marginBottom="16dp"
+        android:layout_marginEnd="@dimen/bread_margin"
+        android:layout_marginStart="@dimen/bread_margin"
+        app:buttonType="8"
+        android:padding="10dp"
+        android:text="@string/StartPaperPhrase.buttonTitle"
+        android:textColor="@color/white"
+        android:textSize="18sp"
+        app:isBreadButton="true"/>
+
+</RelativeLayout>

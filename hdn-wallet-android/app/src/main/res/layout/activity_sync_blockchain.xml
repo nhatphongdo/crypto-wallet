@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<android.support.constraint.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/activity_intro_set_pit"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.haladinarwallet.presenter.activities.settings.SyncBlockchainActivity">
+
+    <RelativeLayout
+        android:id="@+id/header_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:layout_constraintTop_creator="1">
+
+        <ImageButton
+            android:id="@+id/back_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/bread_margin"
+            android:background="@android:color/transparent"
+            android:paddingEnd="@dimen/bread_margin"
+            android:src="@drawable/back_icon" />
+
+        <com.haladinarwallet.presenter.customviews.BaseTextView
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerHorizontal="true"
+            android:layout_marginEnd="8dp"
+            android:layout_marginStart="8dp"
+            android:gravity="center"
+            android:text="@string/Settings.sync"
+            android:textColor="@color/white"
+            android:textSize="@dimen/header" />
+
+    </RelativeLayout>
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/textView13"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginStart="@dimen/bread_margin"
+        android:layout_marginEnd="@dimen/bread_margin"
+        android:lineSpacingMultiplier="1.3"
+        android:text="@string/ReScan.subheader2"
+        android:textSize="@dimen/sub_header"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/header_bar"/>
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/textView15"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/bread_margin"
+        android:layout_marginTop="8dp"
+        android:lineSpacingMultiplier="1.3"
+        android:text="@string/ReScan.body2"
+        android:textSize="@dimen/sub_header"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintLeft_toLeftOf="@+id/textView13"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView13"/>
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/textView16"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:layout_marginEnd="@dimen/bread_margin"
+        android:lineSpacingMultiplier="1.3"
+        android:text="@string/ReScan.body3"
+        android:textSize="@dimen/sub_header"
+        app:layout_constraintLeft_toLeftOf="@+id/textView15"
+        app:layout_constraintRight_toRightOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/textView15"/>
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/textView17"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginEnd="@dimen/bread_margin"
+        android:layout_marginStart="@dimen/bread_margin"
+        android:lineSpacingMultiplier="1.1"
+        android:text="@string/ReScan.footer"
+        android:textSize="@dimen/sub_header"
+        app:layout_constraintTop_toBottomOf="@+id/textView16"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
+    <com.haladinarwallet.presenter.customviews.BRButton
+        android:id="@+id/button_scan"
+        android:layout_width="0dp"
+        android:layout_height="@dimen/big_button_height"
+        android:layout_marginBottom="8dp"
+        android:layout_marginEnd="@dimen/bread_margin"
+        android:layout_marginStart="@dimen/bread_margin"
+        android:elevation="8dp"
+        android:padding="10dp"
+        android:text="@string/ReScan.buttonTitle"
+        android:textSize="18sp"
+        app:buttonType="8"
+        app:hasShadow="true"
+        app:isBreadButton="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintLeft_toLeftOf="parent"
+        app:layout_constraintRight_toRightOf="parent"/>
+
+    <ImageButton
+        android:id="@+id/faq_button"
+        android:layout_width="@dimen/faq_dimen"
+        android:layout_height="@dimen/faq_dimen"
+        android:layout_marginBottom="0dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginTop="0dp"
+        android:background="?attr/faq_button_primary_color"
+        app:layout_constraintRight_toRightOf="parent"
+        />
+
+</android.support.constraint.ConstraintLayout>

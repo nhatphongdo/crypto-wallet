@@ -1,0 +1,169 @@
+package com.haladinarwallet.tools.adapter;
+
+import android.app.Activity;
+import android.content.Context;
+import android.graphics.Typeface;
+import android.support.annotation.NonNull;
+import android.support.v7.widget.RecyclerView;
+import android.util.Log;
+import android.util.TypedValue;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.Button;
+import android.widget.ImageView;
+
+import com.haladinarwallet.R;
+import com.haladinarwallet.presenter.customviews.BaseTextView;
+import com.haladinarwallet.presenter.entities.TokenItem;
+import com.haladinarwallet.tools.util.BRConstants;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
+import java.util.List;
+
+public class AddTokenListAdapter extends RecyclerView.Adapter<AddTokenListAdapter.TokenItemViewHolder> {
+
+    private Context mContext;
+    private List<TokenItem> mTokens;
+    private List<TokenItem> mBackupTokens;
+    private static final String TAG = AddTokenListAdapter.class.getSimpleName();
+    private OnTokenAddOrRemovedListener mListener;
+
+    public AddTokenListAdapter(Context context, List<TokenItem> tokens, OnTokenAddOrRemovedListener listener) {
+        mContext = context;
+        mTokens = tokens;
+        mListener = listener;
+        mBackupTokens = mTokens;
+
+        Collections.sort(mTokens, new Comparator<TokenItem>() {
+            @Override
+            public int compare(TokenItem first, TokenItem second) {
+                return first.symbol.compareToIgnoreCase(second.symbol);
+            }
+        });
+    }
+
+    public interface OnTokenAddOrRemovedListener {
+
+        void onTokenAdded(TokenItem token);
+
+        void onTokenRemoved(TokenItem token);
+    }
+
+
+    @Override
+    public void onBindViewHolder(final @NonNull AddTokenListAdapter.TokenItemViewHolder holder, final int position) {
+
+        TokenItem item = mTokens.get(position);
+        String currencyCode = item.symbol.toLowerCase();
+
+        if (currencyCode.equals("1st")) {
+            currencyCode = "first";
+        }
+
+        String iconResourceName = currencyCode;
+        int iconResourceId = mContext.getResources().getIdentifier(currencyCode, BRConstants.DRAWABLE, mContext.getPackageName());
+
+        holder.name.setText(mTokens.get(position).name);
+        holder.symbol.setText(mTokens.get(position).symbol);
+        try {
+            holder.logo.setBackground(mContext.getDrawable(iconResourceId));
+        } catch (Exception e) {
+            e.printStackTrace();
+            Log.d(TAG, "Error finding icon for -> " + iconResourceName);
+        }
+
+        TypedValue addWalletTypedValue = new TypedValue();
+        TypedValue removeWalletTypedValue = new TypedValue();
+
+        mContext.getTheme().resolveAttribute(R.attr.add_wallet_button_background, addWalletTypedValue, true);
+        mContext.getTheme().resolveAttribute(R.attr.remove_wallet_button_background, removeWalletTypedValue, true);
+
+        holder.addRemoveButton.setText(mContext.getString(item.isAdded ? R.string.TokenList_remove : R.string.TokenList_add));
+        holder.addRemoveButton.setBackground(mContext.getDrawable(item.isAdded ? removeWalletTypedValue.resourceId : addWalletTypedValue.resourceId));
+        holder.addRemoveButton.setTextColor(mContext.getColor(item.isAdded ? R.color.button_cancel_add_wallet_text : R.color.button_add_wallet_text));
+
+        holder.addRemoveButton.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+
+                // Set button to "Remove"
+                if (!mTokens.get(position).isAdded) {
+                    mTokens.get(position).isAdded = true;
+                    mListener.onTokenAdded(mTokens.get(position));
+                } else {
+                    // Set button back to "Add"
+                    mTokens.get(position).isAdded = false;
+                    mListener.onTokenRemoved(mTokens.get(position));
+
+                }
+
+            }
+        });
+
+
+    }
+
+    @Override
+    public int getItemCount() {
+        return mTokens.size();
+    }
+
+    @NonNull
+    @Override
+    public AddTokenListAdapter.TokenItemViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
+
+        LayoutInflater inflater = ((Activity) mContext).getLayoutInflater();
+        View convertView = inflater.inflate(R.layout.token_list_item, parent, false);
+
+        TokenItemViewHolder holder = new TokenItemViewHolder(convertView);
+        holder.setIsRecyclable(false);
+
+        return holder;
+    }
+
+    public class TokenItemViewHolder extends RecyclerView.ViewHolder {
+
+        private ImageView logo;
+        private BaseTextView symbol;
+        private BaseTextView name;
+        private Button addRemoveButton;
+
+        public TokenItemViewHolder(View view) {
+            super(view);
+
+            logo = view.findViewById(R.id.token_icon);
+            symbol = view.findViewById(R.id.token_symbol);
+            name = view.findViewById(R.id.token_name);
+            addRemoveButton = view.findViewById(R.id.add_remove_button);
+
+            Typeface typeface = Typeface.createFromAsset(mContext.getAssets(), "fonts/VarelaROund-Regular.ttf");
+            addRemoveButton.setTypeface(typeface);
+        }
+    }
+
+    public void resetFilter() {
+        mTokens = mBackupTokens;
+        notifyDataSetChanged();
+    }
+
+    public void filter(String query) {
+        resetFilter();
+        ArrayList<TokenItem> filteredList = new ArrayList<>();
+
+        query = query.toLowerCase();
+
+        for (TokenItem item : mTokens) {
+            if (item.name.toLowerCase().contains(query) || item.symbol.toLowerCase().contains(query)) {
+                filteredList.add(item);
+            }
+        }
+
+        mTokens = filteredList;
+        notifyDataSetChanged();
+
+    }
+
+}

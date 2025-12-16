@@ -1,0 +1,105 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+                xmlns:app="http://schemas.android.com/apk/res-auto"
+                android:id="@+id/wallet_card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/activity_vertical_margin"
+                android:background="@drawable/crypto_card_shape">
+
+    <RelativeLayout
+        android:id="@+id/icon_background"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical">
+
+        <ImageView
+            android:id="@+id/currency_icon_white"
+            android:layout_width="55dp"
+            android:layout_height="55dp"
+            android:layout_marginTop="@dimen/bread_margin"
+            android:layout_marginStart="@dimen/bread_margin"
+            android:layout_marginBottom="8dp" />
+
+        <com.haladinarwallet.presenter.customviews.BaseTextView
+            android:id="@+id/wallet_name"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/bread_margin"
+            android:layout_marginBottom="@dimen/bread_margin"
+            android:layout_below="@+id/currency_icon_white"
+            android:textColor="@color/white"
+            android:textSize="18sp"/>
+
+    </RelativeLayout>
+
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/wallet_trade_price"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16sp"
+        android:layout_toEndOf="@+id/icon_background"
+        android:textColor="@color/balance_crypto_color"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/wallet_balance_fiat"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="16dp"
+        android:layout_marginStart="16sp"
+        android:layout_marginTop="16sp"
+        android:text="$12.00"
+        android:textColor="@color/wallet_balance_fiat"
+        android:textSize="22sp"/>
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/syncing_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/wallet_balance_fiat"
+        android:layout_marginBottom="16dp"
+        android:layout_marginEnd="3dp"
+        android:layout_marginTop="3dp"
+        android:layout_toStartOf="@id/sync_progress"
+        android:text="@string/SyncingView.syncing"
+        android:textColor="@color/sync_text"
+        android:textSize="14sp"/>
+
+    <ProgressBar
+        android:id="@+id/sync_progress"
+        android:layout_width="14dp"
+        android:layout_height="14dp"
+        android:layout_alignParentEnd="true"
+        android:layout_below="@id/wallet_balance_fiat"
+        android:layout_marginEnd="10dp"
+        android:layout_marginTop="3dp"
+        android:indeterminate="true"
+        android:indeterminateDrawable="@drawable/wallet_sync_progress_bar"
+        android:indeterminateTint="@color/sync_text"
+        android:keepScreenOn="true"/>
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/wallet_balance_currency"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignEnd="@id/wallet_balance_fiat"
+        android:layout_below="@id/wallet_balance_fiat"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/balance_crypto_color"
+        android:textSize="16sp"/>
+
+    <com.haladinarwallet.presenter.customviews.BaseTextView
+        android:id="@+id/wallet_total_value"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignEnd="@id/wallet_balance_fiat"
+        android:layout_below="@id/wallet_balance_currency"
+        android:layout_marginTop="8dp"
+        android:textColor="@color/trans_white"
+        android:text="@string/HomeScreen.totalValue"
+        android:textSize="12sp"/>
+
+</RelativeLayout>

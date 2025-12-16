@@ -1,0 +1,78 @@
+@font-face {
+  font-family: "VarelaRound";
+  src: url("../assets/VarelaRound-Regular.ttf");  // Give relative path to your css file.
+}
+
+// app global css
+body
+  color $text
+  font-family $font-main
+button
+  touch-action manipulation
+
+// dai
+// .fa-dai-icon:before
+//   content url("~assets/dai.svg")
+//   width .8rem
+
+.fa-hdn-icon:before
+  content ''
+  background-image url("~assets/hdn_coin.png")
+  background-size 30px 30px
+  width 30px
+  height 30px
+
+.q-alert .avatar
+  width 50px !important
+  height 50px !important
+  border none !important
+  border-radius 0 !important
+  box-shadow none !important
+  background-image url("~assets/victory.svg")
+  text-indent -10000px
+
+.transparentBody
+  background none transparent !important
+  background-color none
+
+// Improved flipOutX animation
+@keyframes flipOutX
+  0%
+    transform perspective(400px)
+    margin-top 0
+  30%
+    transform perspective(400px) rotate3d(1, 0, 0, -20deg)
+    opacity 1
+    margin-top 0
+  100%
+    transform perspective(400px) rotate3d(1, 0, 0, 90deg)
+    opacity 0
+    margin-top -4em
+
+// navigational tabs's quasar components are injected so CSS defined here:
+._navigation-tabs-wrapper
+  .q-tab-icon
+    font-size 1.3em
+  .active::after
+    height 8px !important
+    // border-radius 2em
+    background-color $bg !important
+  .q-tabs-scroller,
+  .q-tab
+    flex 1 1 auto
+    &::after
+      content ' '
+      position absolute
+      bottom 0%
+      width 100%
+      height 1px
+      background-color rgba(151, 151, 151, 0.25)
+
+.q-input .q-if-label
+  font-weight 500
+
+.q-input-target
+  height inherit !important
+
+.q-btn-dropdown.q-btn-dense > .q-btn-inner > .on-right
+  margin-left 9px // default = 6px

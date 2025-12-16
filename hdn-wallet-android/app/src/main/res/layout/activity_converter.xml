@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.haladinarwallet.presenter.activities.settings.ConverterActivity">
+
+    <RelativeLayout
+        android:id="@+id/header_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentEnd="true">
+
+        <ImageButton
+            android:id="@+id/back_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/bread_margin"
+            android:background="@android:color/transparent"
+            android:layout_alignParentStart="true"
+            android:paddingEnd="@dimen/bread_margin"
+            android:src="@drawable/back_icon" />
+
+        <com.haladinarwallet.presenter.customviews.BaseTextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:gravity="center"
+            android:text="@string/Converter.header"
+            android:textColor="@color/white"
+            android:textSize="@dimen/header" />
+
+        <ImageButton
+            android:id="@+id/reset_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerVertical="true"
+            android:layout_marginEnd="@dimen/bread_margin"
+            android:background="@android:color/transparent"
+            android:paddingStart="@dimen/bread_margin"
+            android:layout_alignParentEnd="true"
+            android:src="@drawable/ic_rescan" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/header_bar"
+        android:layout_alignParentBottom="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_alignParentTop="true"
+            android:layout_alignParentBottom="true"
+            android:orientation="vertical"
+            android:weightSum="2">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/up_converter_gradient"
+                android:focusableInTouchMode="true">
+
+                <com.haladinarwallet.presenter.customviews.BREdit
+                    android:id="@+id/from_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/bread_margin"
+                    android:layout_marginEnd="@dimen/bread_margin"
+                    android:layout_toLeftOf="@+id/from_currency_container"
+                    android:background="@drawable/edit_bottom"
+                    android:inputType="numberDecimal"
+                    android:imeOptions="actionDone"
+                    android:textColor="@color/white"
+                    android:textSize="30sp" />
+
+                <LinearLayout
+                    android:id="@+id/from_currency_container"
+                    android:layout_width="70dp"
+                    android:layout_height="match_parent"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginEnd="@dimen/bread_margin"
+                    android:layout_marginTop="48dp"
+                    android:layout_marginBottom="48dp"
+                    android:background="@drawable/from_currency_shape"
+                    android:orientation="vertical">
+
+                    <ImageButton
+                        android:id="@+id/from_up_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:background="@android:color/transparent"
+                        android:src="@drawable/up_arrow" />
+
+                    <ScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                        <android.support.v7.widget.RecyclerView
+                            android:id="@+id/from_currency"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                        </android.support.v7.widget.RecyclerView>
+
+                    </ScrollView>
+
+                    <ImageButton
+                        android:id="@+id/from_down_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:background="@android:color/transparent"
+                        android:src="@drawable/down_arrow" />
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_weight="1"
+                android:background="@drawable/down_converter_gradient"
+                android:focusableInTouchMode="true">
+
+                <com.haladinarwallet.presenter.customviews.BREdit
+                    android:id="@+id/to_value"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="@dimen/bread_margin"
+                    android:layout_marginEnd="@dimen/bread_margin"
+                    android:layout_toLeftOf="@+id/to_currency_container"
+                    android:background="@drawable/edit_bottom"
+                    android:inputType="numberDecimal"
+                    android:imeOptions="actionDone"
+                    android:textColor="#D98282"
+                    android:textSize="30sp" />
+
+                <LinearLayout
+                    android:id="@+id/to_currency_container"
+                    android:layout_width="70dp"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:layout_centerVertical="true"
+                    android:layout_alignParentTop="true"
+                    android:layout_alignParentBottom="true"
+                    android:layout_marginEnd="@dimen/bread_margin"
+                    android:layout_marginTop="48dp"
+                    android:layout_marginBottom="48dp"
+                    android:background="@drawable/to_currency_shape"
+                    android:orientation="vertical">
+
+                    <ImageButton
+                        android:id="@+id/to_up_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:background="@android:color/transparent"
+                        android:src="@drawable/up_arrow" />
+
+                    <ScrollView
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1">
+
+                        <android.support.v7.widget.RecyclerView
+                            android:id="@+id/to_currency"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content">
+
+                        </android.support.v7.widget.RecyclerView>
+
+                    </ScrollView>
+
+                    <ImageButton
+                        android:id="@+id/to_down_button"
+                        android:layout_width="match_parent"
+                        android:layout_height="20dp"
+                        android:background="@android:color/transparent"
+                        android:src="@drawable/down_arrow" />
+
+                </LinearLayout>
+
+            </RelativeLayout>
+
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/switch_button"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:layout_alignParentEnd="true"
+            android:layout_centerInParent="true"
+            android:layout_marginTop="@dimen/header_bar_height"
+            android:layout_marginEnd="20dp"
+            android:scaleType="centerInside"
+            android:background="@drawable/switch_button" />
+
+    </RelativeLayout>
+
+</RelativeLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VariablesViewState
+   version = "1.0">
+   <ContextStates>
+      <ContextState
+         contextName = "ApplicationController.initWallet(currency:dispatchGroup:):ApplicationController.swift">
+      </ContextState>
+      <ContextState
+         contextName = "BTCWalletManager.initWallet(transactions:):BtcWalletManager.swift">
+      </ContextState>
+      <ContextState
+         contextName = "ERC20Token.core.getter:BREthereum.swift">
+      </ContextState>
+   </ContextStates>
+</VariablesViewState>

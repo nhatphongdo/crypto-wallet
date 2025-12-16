@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<VariablesViewState
+   version = "1.0">
+   <ContextStates>
+      <ContextState
+         contextName = "ApplicationController.didInitWalletManager():ApplicationController.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "rootViewController.viewControllers">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "ModalPresenter.rootModalViewController(_:):ModalPresenter.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "currency.urlSchemes">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "BRDButton.isSelected.didset:BRDButton.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "container.layer.borderWidth">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in SendViewController.copyKeyboardChangeAnimation(notification:):SendViewController.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "info.deltaY">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "ModalPresenter.receiveView(currency:isRequestAmountVisible:):ModalPresenter.swift">
+      </ContextState>
+      <ContextState
+         contextName = "closure #3 in AmountViewController.setInitialData():AmountViewController.swift">
+      </ContextState>
+      <ContextState
+         contextName = "closure #1 in MenuViewController.viewWillAppear(_:):MenuViewController.swift">
+      </ContextState>
+      <ContextState
+         contextName = "ConfirmPaperPhraseViewController.addSubmitButtonConstraints(keyboardHeight:):ConfirmPaperPhraseViewController.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "E.is32Bit">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "Pager.updateDots():Pager.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "view.subviews">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "SeparatorCell.init(style:reuseIdentifier:):SeparatorCell.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "self.contentView.subviews">
+            </PersistentString>
+            <PersistentString
+               value = "self.subviews[0].subviews">
+            </PersistentString>
+            <PersistentString
+               value = "self.textLabel.superview.subviews">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "SeparatorCell.set(item:):SeparatorCell.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "subLabel.bounds">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "Store.perform(action:):SimpleRedux.swift">
+      </ContextState>
+      <ContextState
+         contextName = "ModalPresenter.presentModal(_:configuration:):ModalPresenter.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "vc.modalPresentationStyle">
+            </PersistentString>
+            <PersistentString
+               value = "topViewController">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "State.displayCurrencies.getter:State.swift">
+      </ContextState>
+      <ContextState
+         contextName = "RequestAmountViewController.setQrCode():RequestAmountViewController.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "amount.amount">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+      <ContextState
+         contextName = "AssetListCollectionView.collectionView(_:cellForItemAt:):AssetListCollectionView.swift">
+         <PersistentStrings>
+            <PersistentString
+               value = "Store.state.displayCurrencies">
+            </PersistentString>
+         </PersistentStrings>
+      </ContextState>
+   </ContextStates>
+</VariablesViewState>

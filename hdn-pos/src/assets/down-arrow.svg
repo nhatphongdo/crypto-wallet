@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="10px" viewBox="0 0 16 10" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <!-- Generator: Sketch 52.1 (67048) - http://www.bohemiancoding.com/sketch -->
+    <title>down-arrow</title>
+    <desc>Created with Sketch.</desc>
+    <g id="Phone" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd" stroke-linecap="round" stroke-linejoin="round">
+        <g id="Home-screen" transform="translate(-148.000000, -55.000000)" stroke="#373737" stroke-width="4">
+            <g id="title" transform="translate(11.000000, 33.000000)">
+                <polyline id="down-arrow" points="139.584 24.2758621 145.203759 29.7931034 150.890024 24.2758621"></polyline>
+            </g>
+        </g>
+    </g>
+</svg>

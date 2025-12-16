@@ -1,0 +1,4 @@
+D:\OneDrive\Projects\haladinar\hdn-pos\platforms\android\app\src\main\assets\app\bundle.js
+D:\OneDrive\Projects\haladinar\hdn-pos\platforms\android\app\src\main\assets\app\starter.js
+D:\OneDrive\Projects\haladinar\hdn-pos\platforms\android\app\src\main\assets\app\tns-java-classes.js
+D:\OneDrive\Projects\haladinar\hdn-pos\platforms\android\app\src\main\assets\app\vendor.js

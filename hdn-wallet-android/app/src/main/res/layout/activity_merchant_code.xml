@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context="com.haladinarwallet.presenter.activities.settings.MerchantCodeActivity">
+
+    <RelativeLayout
+        android:id="@+id/header_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentStart="true"
+        android:layout_alignParentEnd="true">
+
+        <ImageButton
+            android:id="@+id/back_button"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerVertical="true"
+            android:layout_marginStart="@dimen/bread_margin"
+            android:background="@android:color/transparent"
+            android:layout_alignParentStart="true"
+            android:paddingEnd="@dimen/bread_margin"
+            android:src="@drawable/back_icon" />
+
+        <com.haladinarwallet.presenter.customviews.BaseTextView
+            android:id="@+id/textView2"
+            android:layout_width="wrap_content"
+            android:layout_height="@dimen/header_bar_height"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="8dp"
+            android:layout_marginEnd="8dp"
+            android:gravity="center"
+            android:text="@string/MerchantCode.header"
+            android:textColor="@color/white"
+            android:textSize="@dimen/header" />
+
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/header_bar"
+        android:layout_alignParentBottom="true">
+
+        <ImageView
+            android:id="@+id/qr_code"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_alignParentTop="true"
+            android:layout_centerHorizontal="true"
+            android:layout_margin="50dp"
+            android:scaleType="fitCenter" />
+
+        <com.haladinarwallet.presenter.customviews.BaseTextView
+            android:id="@+id/description_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerHorizontal="true"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16px"
+            android:layout_below="@+id/qr_code"
+            android:layout_alignParentBottom="true"
+            android:gravity="center_horizontal|top"
+            android:text="Scan this QR code in Haladinar mPOS application to link the merchant account into mPOS.\nPlease keep this QR code safe and secure because you can modify mPOS settings and data using this QR code only."
+            android:textColor="@color/white"
+            android:textSize="14sp" />
+
+    </RelativeLayout>
+
+</RelativeLayout>
